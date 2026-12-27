@@ -21,6 +21,17 @@ public class GlobalExceptionHandler : IExceptionHandler
             NotFoundException => (StatusCodes.Status404NotFound, "Not Found"),
             _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
         };
+
+        if (statusCode == StatusCodes.Status500InternalServerError)
+        {
+            _logger.LogError(exception, "Unhandled exception on {Method} {Path}", 
+                httpContext.Request.Method, httpContext.Request.Path);
+        }
+        else
+        {
+            _logger.LogWarning(exception, "{Exception} on {Method} {Path}: {Message}",
+                exception.GetType().Name, httpContext.Request.Method, httpContext.Request.Path, exception.Message);
+        }
         
         httpContext.Response.StatusCode = statusCode;
         
