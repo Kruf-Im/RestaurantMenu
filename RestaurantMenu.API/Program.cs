@@ -1,8 +1,15 @@
+using Microsoft.EntityFrameworkCore;
 using RestaurantMenu.API.ExceptionHandling;
+using RestaurantMenu.Application.Common.Interfaces;
+using RestaurantMenu.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
+builder.Services.AddDbContext<AppDbContext>(opt =>
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddScoped<IApplicationDbContext>(provider => 
+    provider.GetRequiredService<AppDbContext>());
+    
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
