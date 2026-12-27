@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261227153739_InitialCreate";
+    public override string LastMigrationId => "20261227155617_RequireDishCategoryAndUniqueIngredients";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -82,7 +82,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
-                b.Property<int?>("CategoryId")
+                b.Property<int>("CategoryId")
                     .HasColumnType("integer");
 
                 b.Property<DateTime>("CreatedAt")
@@ -146,7 +146,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("NormalizedName");
+                b.HasIndex("NormalizedName")
+                    .IsUnique();
 
                 b.ToTable("Ingredients");
             });
@@ -213,7 +214,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("RestaurantMenu.Domain.Entities.Category", "Category")
                     .WithMany("Dishes")
                     .HasForeignKey("CategoryId")
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
                 b.Navigation("Category");
             });

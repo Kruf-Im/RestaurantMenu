@@ -8,7 +8,7 @@ public class Category : BaseEntity
     public bool IsActive { get; set; } = true;
     
     public int MenuId { get; set; }
-    public Menu? Menu { get; set; }
-    
-    public List<Dish>? Dishes { get; set; }
+    public Menu Menu { get; set; } = null!;
+
+    public List<Dish> Dishes { get; set; } = new();
 }

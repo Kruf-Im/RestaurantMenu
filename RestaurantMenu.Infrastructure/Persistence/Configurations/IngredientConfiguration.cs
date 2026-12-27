@@ -15,6 +15,7 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
             .HasMaxLength(100)
             .IsRequired();
         
-        builder.HasIndex(i=>i.NormalizedName);
+        builder.HasIndex(i=>i.NormalizedName)
+            .IsUnique();
     }
 }

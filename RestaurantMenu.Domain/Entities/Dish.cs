@@ -11,7 +11,7 @@ public class Dish : BaseEntity
     public int? WeightGrams { get; set; }
     public bool IsActive { get; set; } = true;
     
-    public int? CategoryId { get; set; }
+    public int CategoryId { get; set; }
     public Category Category { get; set; } = null!;
     
     public List<Ingredient> Ingredients { get; set; } = new();
