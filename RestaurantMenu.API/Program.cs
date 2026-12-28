@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RestaurantMenu.API.ExceptionHandling;
 using RestaurantMenu.Application.Common.Interfaces;
+using RestaurantMenu.Application.Menus;
 using RestaurantMenu.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,13 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 builder.Services.AddScoped<IApplicationDbContext>(provider => 
     provider.GetRequiredService<AppDbContext>());
 builder.Services.AddScoped<DataSeeder>();
+
+builder.Services.AddScoped<IMenuService, MenuService>();
+
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddMaps(typeof(MenuProfile).Assembly);
+});
     
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
