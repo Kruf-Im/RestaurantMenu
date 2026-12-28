@@ -1,11 +1,16 @@
-@RestaurantMenu.API_HostAddress = http://localhost:5037
+@HostAddress = http://localhost:5037
 
-GET {{RestaurantMenu.API_HostAddress}}/openapi/v1.json
+GET {{HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
 
-GET {{RestaurantMenu.API_HostAddress}}/weatherforecast/
+GET {{HostAddress}}/api/menu/
+Accept: application/json
+
+###
+
+GET {{HostAddress}}/api/Menu/2/
 Accept: application/json
 
 ###
